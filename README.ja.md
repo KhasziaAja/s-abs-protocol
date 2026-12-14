@@ -67,11 +67,17 @@ S-ABSは以下の3つの基本原則に基づいて設計されている。
 
 プロトコルの監査可能性を維持しつつ敵対的なハック（スコア偽装）を防ぐため、S-ABSは **公開される構造方程式**（Tier 1）と **秘匿管理されるキャリブレーション・パラメーター**（Tier 2）を分離する。
 
-時点 $t$ におけるエンティティ $i$ の確定自前補償枠 $\text{Cap}_i(t)$ は、以下の構造式で定義される：
+時点 $t$ におけるエンティティ $i$ の確定自前補償枠 $\text{Cap}_i(t)$ は、以下の構造式で定義される。まず、決済原資として実際に執行可能なヘアカット後エスクロー残高を**実行可能担保額** $B_i(t)$ とする：
 
 $$
-\text{Cap}_i(t) = \left( \sum_{k} A_{i,k}(t) \cdot \left(1 - H_k(\text{Geo}, \text{Conc})\right) \right) \cdot \left( 1 + \alpha \cdot \mathcal{F}(\text{Logs}_i) \right) \cdot e^{-\lambda \Delta t}
+B_i(t) = \sum_{k} A_{i,k}(t) \cdot \left(1 - H_k(\text{Geo}, \text{Conc})\right)
 $$
+
+$$
+\text{Cap}_i(t) = \min\left\{ B_i(t),\; B_i(t) \cdot \left( 1 + \alpha \cdot \mathcal{F}(\text{Logs}_i) \right) \cdot e^{-\lambda \Delta t} \right\}
+$$
+
+**不変条件：** $\alpha$、$\mathcal{F}(\text{Logs}_i)$、$\lambda$、$\Delta t$ の値によらず $\text{Cap}_i(t) \le B_i(t)$ が成立する。失敗ログ還元は信用スコア自然減衰を相殺して $\text{Cap}$ を $B_i(t)$ へ回復させることはできるが、決済原資であるヘアカット後エスクロー残高を超える補償を生み出すことはできない。$B_i(t)$ を超える生の算出額は $\text{Cap}$ に含まれず、確定自前補償枠や保証下限として提示してはならない。
 
 ここで：
 
@@ -79,7 +85,9 @@ $$
 
 * $H_k(\text{Geo}, \text{Conc}) \in [0, 1]$：法域凍結リスク（$\text{Geo}$）および単一ハブへのネットワーク集中度（$\text{Conc}$）を考慮した動的ヘアカット関数。
 
-* $\mathcal{F}(\text{Logs}_i) \ge 0$：暗号学的に証明された運用・R&D失敗ログから導出される **負のエントロピー還元ループ（Negative Entropy Feedback）** 係数。経験的リスクの透明性が高まるほど要求資本バッファーを低減させる。
+* $\alpha \ge 0$：失敗ログ還元項のキャリブレーション係数（値は `[Foundry Core / Proprietary Calibration]` にて秘匿管理）。
+
+* $\mathcal{F}(\text{Logs}_i) \ge 0$：暗号学的に証明された運用・R&D失敗ログから導出される **負のエントロピー還元ループ（Negative Entropy Feedback）** 係数。経験的リスクの透明性が高まるほど要求資本バッファーを低減させる。上限は未規定だが、その値によらず上記の不変条件が成立する。
 
 * $e^{-\lambda \Delta t}$：最新の検証済み監査ハートビートからの経過時間 $\Delta t$ に基づく **信用スコア自然減衰（Demurrage）** 項。認証取得後のモラルハザードを防止する。
 

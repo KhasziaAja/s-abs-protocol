@@ -69,14 +69,19 @@ S-ABS is designed around three foundational principles:
 
 To preserve protocol auditability while preventing adversarial gaming, S-ABS separates its **public structural equation** (Tier 1) from its **proprietary calibration parameters** (Tier 2).
 
-The Deterministic Self-Coverage Cap $\text{Cap}_i(t)$ for entity $i$ at time $t$ is defined as:
+The Deterministic Self-Coverage Cap $\text{Cap}_i(t)$ for entity $i$ at time $t$ is defined as follows. First, the **executable collateral** $B_i(t)$ is the haircut escrow balance actually available for settlement:
 
-$$\text{Cap}_i(t) = \left( \sum_{k} A_{i,k}(t) \cdot \left(1 - H_k(\text{Geo}, \text{Conc})\right) \right) \cdot \left( 1 + \alpha \cdot \mathcal{F}(\text{Logs}_i) \right) \cdot e^{-\lambda \Delta t}$$
+$$B_i(t) = \sum_{k} A_{i,k}(t) \cdot \left(1 - H_k(\text{Geo}, \text{Conc})\right)$$
+
+$$\text{Cap}_i(t) = \min\left\{ B_i(t),\; B_i(t) \cdot \left( 1 + \alpha \cdot \mathcal{F}(\text{Logs}_i) \right) \cdot e^{-\lambda \Delta t} \right\}$$
+
+**Invariant:** $\text{Cap}_i(t) \le B_i(t)$ for all values of $\alpha$, $\mathcal{F}(\text{Logs}_i)$, $\lambda$, and $\Delta t$. Failure-log feedback can offset demurrage decay and restore $\text{Cap}$ toward $B_i(t)$, but it cannot create coverage beyond the haircut escrow balance that funds settlement. Any raw amount above $B_i(t)$ is excluded from $\text{Cap}$ and must not be represented as Deterministic Self-Coverage or as a guaranteed floor.
 
 Where:
 * $A_{i,k}(t)$: Eligible buffer asset $k$ (cash equivalents, sovereign debt, tokenized physical commodities, infrastructure capacity) verified under time-lock and dynamic lien.
 * $H_k(\text{Geo}, \text{Conc}) \in [0, 1]$: Dynamic haircut function accounting for jurisdictional freeze risk ($\text{Geo}$) and single-hub network concentration ($\text{Conc}$).
-* $\mathcal{F}(\text{Logs}_i) \ge 0$: **Negative Entropy Feedback** factor derived from cryptographically attested operational and R&D failure logs, reducing required capital buffers as empirical risk transparency increases.
+* $\alpha \ge 0$: Calibration coefficient for the failure-log feedback term (value held in `[Foundry Core / Proprietary Calibration]`).
+* $\mathcal{F}(\text{Logs}_i) \ge 0$: **Negative Entropy Feedback** factor derived from cryptographically attested operational and R&D failure logs, reducing required capital buffers as empirical risk transparency increases. No upper bound is specified yet; the invariant above holds regardless of its value.
 * $e^{-\lambda \Delta t}$: **Demurrage** decay term based on elapsed time $\Delta t$ since the last verified audit heartbeat, preventing post-certification moral hazard.
 
 *(Note: Specific PID gain constants, percolation critical thresholds $N_{\text{crit}}$, decay rates $\lambda$, and anomaly baselines are isolated within `[Foundry Core / Proprietary Calibration]`.)*
