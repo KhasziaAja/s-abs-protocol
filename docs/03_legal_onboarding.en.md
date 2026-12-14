@@ -9,22 +9,22 @@
 
 ## 1. Institutional Positioning: Digital *Lex Mercatoria*
 
-To operate across sovereign borders without triggering regulatory classification as an unlicensed insurance carrier, S-ABS Protocol is legally architected as a **deterministic commercial verification SaaS** operating within the tradition of *Lex Mercatoria* (private commercial ordering).
+S-ABS Protocol is intended to operate across sovereign borders without triggering regulatory classification as an unlicensed insurance carrier, and is therefore structured as a **commercial verification SaaS** in the tradition of *Lex Mercatoria* (private commercial ordering). **This is an unverified legal hypothesis, not a legal opinion or an established conclusion.** The reasoning "bilateral liquidated damages + SaaS, therefore not insurance" is a self-classification; regulators and courts may instead apply substance-over-form tests covering insurance/guarantee/surety, deposit-taking, escrow services, securities, payments, and credit-rating regulation (including for any `credit_rank` such as "AAA"), none of which has been analyzed jurisdiction by jurisdiction yet. Maturity tags follow the README legend (`[Defined]` / `[Hypothesis]` / `[Not implemented]` / `[Needs empirical validation]`). See `ISSUE-01`–`ISSUE-03` in [`ISSUES.en.md`](../ISSUES.en.md).
 
 ### 1.1 Structural Separation of Roles
 
 | Entity / Role | Legal Function | Regulatory Boundary |
 | :--- | :--- | :--- |
-| **S-ABS Protocol Operator** | Objective state-verification engine and cryptographic attestation provider. | **Not an Insurer:** Never pools premiums, underwrites risk, assumes counterparty liability, or exercises discretionary claims adjustment. |
-| **Depositor Enterprise ($i$)** | Asset owner placing reserves into a self-controlled, **Yield-Bearing Escrow** with a programmable lien. | Retains 100% beneficial ownership and native yield of collateral unless an objective contract breach is verified. |
-| **Counterparty ($j$)** | Commercial trading partner relying on `Dynamic Credit Pass` and `Threshold ZKP` guarantees. | Enters a direct bilateral commercial contract with Entity $i$; holds an enforceable lien claim upon verified trigger fulfillment. |
-| **Arbitral Institution** | Independent international tribunal (e.g., SIAC, ICC) designated in the bilateral agreement. | Provides binding legal finality enforceable across 170+ jurisdictions under the **New York Convention (1958)**. |
+| **S-ABS Protocol Operator** | Objective state-verification engine and cryptographic attestation provider (intended role). | **Intended non-insurer positioning** `[Hypothesis]`: the design intends no premium pooling, risk underwriting, assumption of counterparty liability, or discretionary claims adjustment. Whether this holds under substance-over-form tests — especially if the Layer 4 backstop reserve ever pays counterparty losses — is unverified (see `ISSUE-01`). |
+| **Depositor Enterprise ($i$)** | Asset owner placing reserves into a self-controlled, **Yield-Bearing Escrow** with a programmable lien. | Intended to retain beneficial ownership and native yield of collateral (stated as 100%) unless an objective contract breach is verified; actual treatment depends on custody, lien perfection, and insolvency law (see `ISSUE-02`). |
+| **Counterparty ($j$)** | Commercial trading partner relying on `Dynamic Credit Pass` and `Threshold ZKP` attestations. | Enters a direct bilateral commercial contract with Entity $i$; would hold a lien claim upon verified trigger fulfillment, whose priority/enforceability (perfection against insolvency clawback) is not yet established (see `ISSUE-02`). |
+| **Arbitral Institution** | Independent international tribunal (e.g., SIAC, ICC) designated in the bilateral agreement. | Provides arbitral awards that may be enforceable across the many jurisdictions party to the **New York Convention (1958)**, subject to its conditions, reservations, and local law. The Convention governs award enforcement; it does not guarantee automated escrow transfer, interim freezing, or post-transfer clawback (see `ISSUE-03`). |
 
 ---
 
 ## 2. Model Term Sheet: Bilateral Liquidated Damages Agreement
 
-All `Tier 2 (Full Escrow)` commitments executed via S-ABS are governed by a standardized commercial rider attached to the underlying Master Services Agreement (MSA) or Supply Contract.
+All `Tier 2 (Full Escrow)` commitments executed via S-ABS are intended to be governed by a standardized commercial rider attached to the underlying Master Services Agreement (MSA) or Supply Contract. The model rider below is a drafting hypothesis `[Hypothesis]`: the parties' acknowledgment that the arrangement is "not insurance" does not bind regulators or courts, a "first-priority" programmable lien requires jurisdiction-specific perfection (see `ISSUE-02`), and clauses deeming ZKP receipts *prima facie* evidence can bind the parties only to the extent the tribunal and applicable law allow (see `ISSUE-03`). The arbitration seat/institution is shown as a choice (`[SIAC / ICC]`, `[Singapore / Zurich]`) here while schema examples fix `SIAC_SINGAPORE`; harmonizing this is an open design decision.
 
 ```text
 ================================================================================
@@ -66,7 +66,7 @@ MODEL RIDER: BILATERAL LIQUIDATED DAMAGES & PROGRAMMABLE ESCROW AGREEMENT
 
 ## 3. Resolving the Cold-Start Problem: Phased Onboarding Flow
 
-Requiring enterprises to immediately lock multi-jurisdictional RWAs for 72+ hours creates prohibitive adoption friction in early network stages. S-ABS solves this via a **two-phase progressive onboarding funnel**:
+Requiring enterprises to immediately lock multi-jurisdictional RWAs for 72+ hours creates prohibitive adoption friction in early network stages. S-ABS proposes to address this via a **two-phase progressive onboarding funnel** `[Hypothesis]` `[Not implemented]`:
 
 ```text
 [ PHASE 1: ZERO-LOCK TELEMETRY ATTESTATION (Entry Tier) ]
@@ -84,20 +84,20 @@ Requiring enterprises to immediately lock multi-jurisdictional RWAs for 72+ hour
 ```
 
 ### 3.1 Phase 1: Zero-Lock Telemetry Attestation (`TIER_1_TELEMETRY`)
-* **Target Friction:** Zero capital lockup; integration completed within 24 hours via read-only API keys.
+* **Target Friction:** No capital lockup; integration targeted within 24 hours via read-only API keys `[Hypothesis]` `[Not implemented]` (reference connectors are unresolved, see `ISSUE-13`). "Zero-lock" means no collateral lock; it does not mean zero cost, zero risk, or a coverage guarantee, and a Phase 1 telemetry score must not be confused with a collateral-backed Phase 2 Cap.
 * **Mechanism:** The enterprise connects its banking/ERP read feeds and binds its operational telemetry to a **Cryptographic Provenance Oracle**. S-ABS computes a real-time **Absorptive Capacity** score (subject to standard **Demurrage** decay if telemetry stops).
-* **Commercial Utility:** Used in domestic B2B supply chains to prove operational health and engineering transparency without locking cash.
+* **Commercial Utility (hypothesized):** Use in domestic B2B supply chains to attest operational health and engineering transparency without locking cash; counterparty acceptance is unvalidated.
 
 ### 3.2 Phase 2: Programmable Escrow & Full Cap (`TIER_2_FULL_ESCROW`)
 * **Conversion Trigger:** When a Phase 1 enterprise bids on a cross-border contract, infrastructure project, or high-value SLA requiring a Letter of Credit (L/C), surety bond, or collateral deposit.
-* **Mechanism:** Instead of paying 1.5%–3.0% in non-recoverable bank L/C issuance fees, the enterprise places existing sovereign debt or tokenized bullion into a **Yield-Bearing Escrow**.
-* **Economic Outcome:** The enterprise keeps 100% of its treasury yield, satisfies the counterparty via `Threshold ZKP`, and exports its verified `Cap` floor to **Reinsurance Actuarial Feeds** to secure discounted excess-of-loss (XoL) tail coverage.
+* **Mechanism:** Instead of paying bank L/C issuance fees (cited here as 1.5%–3.0%; source and applicability unverified, value unchanged), the enterprise would place existing sovereign debt or tokenized bullion into a **Yield-Bearing Escrow**, if counterparties accept this in lieu of an L/C `[Hypothesis]`.
+* **Economic Outcome (hypothesized)** `[Hypothesis]` `[Needs empirical validation]`: The enterprise keeps its treasury yield (target design: 100% pass-through, subject to custody/fees/taxes and remaining lockup costs), satisfies the counterparty via `Threshold ZKP`, and exports its attested `Cap` floor to **Reinsurance Actuarial Feeds** in the hope of discounted excess-of-loss (XoL) tail coverage; no actuarial loss-distribution mapping or discount evidence exists yet (see `ISSUE-15`).
 
 ---
 
 ## 4. Dispute Lifecycle & Exit Queue Mechanics
 
-1. **Normal Completion:** Upon expiration of the contract window without breach, the dynamic lien releases automatically. Collateral enters an **Asymmetric Exit Queue** (subject to randomized cooldown jitter) before returning to unrestricted liquidity, preventing coordinated liquidity runs.
-2. **Objective Breach Trigger:** When a breach is attested by the bonded validator quorum, funds transfer to the counterparty's settlement address. If a formal arbitration notice is filed within the challenge window, disputed funds enter a neutral `Dispute Hold` state pending arbitral award.
+1. **Normal Completion:** Upon expiration of the contract window without breach, the dynamic lien is intended to release automatically. Collateral would enter an **Asymmetric Exit Queue** (subject to randomized cooldown jitter) before returning to unrestricted liquidity, aiming to prevent coordinated liquidity runs `[Hypothesis]`; effectiveness and insolvency-law compatibility are unvalidated (see `ISSUE-02`).
+2. **Objective Breach Trigger:** When a breach is attested by the bonded validator quorum, funds would transfer to the counterparty's settlement address. If a formal arbitration notice is filed within the challenge window, disputed funds would enter a neutral `Dispute Hold` state pending arbitral award. **Race condition:** if no notice is filed within the window — whose duration is not yet a public parameter — transfer may complete before any award, and post-transfer clawback mechanics are not specified; the New York Convention does not itself supply them (see `ISSUE-03`). Whether the challenge-window duration becomes a public parameter is an open design decision (unchanged here).
 
 *(Note: Specific exit-queue jitter distributions, dispute challenge window durations, and validator slashing bond ratios are isolated within `[Foundry Core / Proprietary Calibration]`.)*
