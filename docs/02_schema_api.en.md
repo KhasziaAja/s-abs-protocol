@@ -9,13 +9,13 @@
 
 ## 1. Design Principles for System Interoperability
 
-To function as an open, low-layer credit and risk protocol, S-ABS exposes strictly typed, stateless JSON/REST and gRPC interfaces. External systems—including Open Banking APIs, ERP ledgers, R&D Failure Repositories, Cryptographic Provenance Oracles, and Reinsurance Actuarial Engines—interact exclusively through these public schemas without requiring access to `[Foundry Core / Proprietary Calibration]`.
+To function as an open, low-layer credit and risk protocol, S-ABS exposes strictly typed, stateless JSON/REST and gRPC interfaces. External systems—including Open Banking APIs, ERP ledgers, R&D Failure Repositories, Cryptographic Provenance Oracles, and Reinsurance Actuarial Engines—are intended to interact through these public schemas `[Hypothesis]` `[Not implemented]`. The payloads below are illustrative examples, not evidence of a running service; maturity tags follow the README legend (`[Defined]` / `[Hypothesis]` / `[Not implemented]` / `[Needs empirical validation]`).
 
 ---
 
 ## 2. Standard Schema: `Dynamic Credit Pass` (v1.0)
 
-The `Dynamic Credit Pass` is the machine-verifiable credential issued to an entity $i$ at timestamp $t$. It exposes verified solvency tiering and active `Cap` commitments while masking underlying raw asset balances.
+The `Dynamic Credit Pass` is the machine-verifiable credential issued to an entity $i$ at timestamp $t$. It is intended to expose solvency tiering and active `Cap` commitments while not directly revealing underlying raw asset balances `[Hypothesis]`. Privacy is limited: the example itself discloses a cap floor amount, primary jurisdiction, collateral jurisdictions and asset classes, and a credit rank (see `ISSUE-04`, `ISSUE-09` in [`ISSUES.en.md`](../ISSUES.en.md)).
 
 ```json
 {
@@ -72,16 +72,18 @@ The `Dynamic Credit Pass` is the machine-verifiable credential issued to an enti
 ```
 
 ### Key Field Definitions
-* `verified_cap_floor`: Declares the minimum guaranteed self-coverage amount ($\text{Cap}_i(t)$) proven via ZKP without revealing exact upper-bound reserves.
-* `multi_jurisdictional_dispersion`: Boolean flag confirming collateral is distributed across non-correlated jurisdictions to neutralize single-state freeze risks.
+* `credit_rank` (example: `"AAA"`): An internal protocol label, **not** a regulated credit rating and not comparable to agency ratings; the mapping from Cap/telemetry to rank is not defined in the public layer, and whether issuing such labels implicates credit-rating regulation is an unverified legal question (see `ISSUE-01`).
+* `verified_cap_floor`: Declares an attested self-coverage floor amount ($\text{Cap}_i(t)$) at issuance, without revealing exact upper-bound reserves. It is not a guarantee of future payment: it depends on asset valuation/liquidity, oracle/validator input truthfulness (a ZKP proves computation, not input truth), legal enforceability, and on aggregate concurrent commitments staying within $\text{Cap}$ — a reservation/exclusion rule for which is not yet defined (see `ISSUE-01`–`ISSUE-03`, `ISSUE-09`–`ISSUE-12`).
+* `ny_convention_enforceable` (example: `true`): An assertion by the issuer, not a legal determination. The New York Convention governs enforcement of arbitral awards under its conditions; it does not guarantee automated escrow transfer, freezing, or clawback (see `ISSUE-03`).
+* `multi_jurisdictional_dispersion`: Boolean flag asserting collateral is distributed across jurisdictions, intended to reduce (not neutralize) single-state freeze risk; correlation of freeze/liquidity shocks across jurisdictions is unvalidated.
 * `silence_penalty_status`: Indicates whether the entity's operational failure reporting frequency aligns with sector statistical baselines (`CLEAR`, `WARNING`, `HAIRCUT_APPLIED`).
-* `validator_quorum_signatures`: Cryptographic signatures from bonded validator nodes whose staked collateral is subject to 100% slashing upon audit failure.
+* `validator_quorum_signatures`: Cryptographic signatures from bonded validator nodes whose staked collateral is intended to be subject to slashing (stated as 100%) upon audit failure; adjudication of audit failure, minimum stake, Sybil resistance, and slashing enforceability are unresolved (see `ISSUE-12`).
 
 ---
 
 ## 3. Ingestion Schema: Provenance Oracle & Failure Telemetry
 
-To compute the **Negative Entropy Feedback** multiplier $\mathcal{F}(\text{Logs}_i)$ and enforce the **Silence Haircut**, S-ABS ingests standardized, privacy-preserving telemetry packets from external **Cryptographic Provenance Oracles** and **R&D Failure Repositories**.
+To compute the **Negative Entropy Feedback** multiplier $\mathcal{F}(\text{Logs}_i)$ and enforce the **Silence Haircut**, S-ABS is intended to ingest standardized telemetry packets (privacy properties not yet established; see `ISSUE-04`) from external **Cryptographic Provenance Oracles** and **R&D Failure Repositories**.
 
 ```json
 {
@@ -109,7 +111,7 @@ To compute the **Negative Entropy Feedback** multiplier $\mathcal{F}(\text{Logs}
 ## 4. Core API Endpoints (REST / JSON)
 
 ### 4.1 `POST /v1/zkp/verify-threshold` (Threshold ZKP Attestation)
-Allows a prospective counterparty to verify whether Entity $i$ holds sufficient $\text{Cap}_i(t)$ to cover a specific transaction requirement $R_{\text{req}}$ (`YES` / `NO`), without exposing raw balance-sheet data.
+Intended to let a prospective counterparty verify whether Entity $i$ holds sufficient $\text{Cap}_i(t)$ to cover a specific transaction requirement $R_{\text{req}}$ (`YES` / `NO`), without directly exposing raw balance-sheet data `[Hypothesis]` `[Not implemented]` (reference circuit unresolved, see `ISSUE-09`). Repeated queries at varying $R_{\text{req}}$ could narrow down $\text{Cap}_i(t)$ by binary search; query rate-limiting/coarsening is not yet specified.
 
 **Request Payload:**
 ```json
@@ -140,7 +142,7 @@ Allows a prospective counterparty to verify whether Entity $i$ holds sufficient 
 *(Note: If `graph_independence_check` detects high UBO or transactional correlation between `target_entity_did` and `counterparty_did`, instant automated settlement is disabled and routed to milestone-based escrow release.)*
 
 ### 4.2 `POST /v1/escrow/lock-commitment` (Dynamic Lien & Yield Pass-Through)
-Binds a verified buffer slice to a specific **Bilateral Liquidated Damages Agreement**, activating the programmable time-lock while maintaining 100% native yield routing to the depositor.
+Intended to bind a verified buffer slice to a specific **Bilateral Liquidated Damages Agreement**, activating the programmable time-lock while routing native yield to the depositor (target design: 100%, subject to custody/fees/taxes; lockup costs remain). Note: no rule yet ensures the sum of committed slices across agreements stays within $\text{Cap}_i(t)$; without a reservation/exclusion ledger the same buffer could be committed multiple times.
 
 **Request Payload:**
 ```json
@@ -154,7 +156,7 @@ Binds a verified buffer slice to a specific **Bilateral Liquidated Damages Agree
 ```
 
 ### 4.3 `GET /v1/actuarial/reinsurance-feed/{entity_did}` (Reinsurance Actuarial Feed)
-Provides standardized, privacy-preserving risk metrics to authorized **Reinsurance Actuarial Engines** for pricing excess-of-loss (XoL) tail coverage above the entity's self-absorbed $\text{Cap}$.
+Intended to provide standardized risk metrics to authorized **Reinsurance Actuarial Engines** for pricing excess-of-loss (XoL) tail coverage above the entity's self-absorbed $\text{Cap}$ `[Hypothesis]` `[Needs empirical validation]`. The example `actuarial_loss_probability_modifier` value is illustrative; no loss-distribution model, calibration method, or definition domain is provided yet (see `ISSUE-15`). Disclosed metrics such as failure-logging percentile also limit privacy.
 
 **Response Payload:**
 ```json
@@ -173,7 +175,7 @@ Provides standardized, privacy-preserving risk metrics to authorized **Reinsuran
 ```
 
 ### 4.4 `GET /v1/regulator/macro-systemic-monitor` (Privacy-Preserving Regulatory API)
-Provided free of charge to central banks and financial supervisory authorities. Exposes aggregated, differentially private systemic stress indicators without leaking individual corporate counterparty graphs.
+Intended to be provided free of charge to central banks and financial supervisory authorities, exposing aggregated systemic stress indicators `[Hypothesis]` `[Not implemented]`. The example specifies only a differential-privacy $\epsilon$; without $\delta$, population, composition accounting, and reconstruction-attack analysis, privacy against individual-entity inference is not established (see `ISSUE-04`).
 
 **Response Payload:**
 ```json
