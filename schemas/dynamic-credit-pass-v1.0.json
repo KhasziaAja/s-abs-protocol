@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://s-abs.org/schemas/credit-pass/v1.0.json",
   "title": "S-ABS Dynamic Credit Pass",
-  "description": "Machine-verifiable solvency and deterministic self-coverage cap credential (Tier 1 Public Schema).",
+  "description": "Machine-verifiable solvency and deterministic self-coverage cap credential (Public Schema).",
   "type": "object",
   "required": [
     "$schema",
