@@ -71,7 +71,7 @@ S-ABS is designed around three foundational principles:
 
 ## 4. Structural Mathematical Model
 
-To preserve protocol auditability while preventing adversarial gaming, S-ABS separates its **public structural equation** (Tier 1) from its **proprietary calibration parameters** (Tier 2).
+To preserve protocol auditability while preventing adversarial gaming, S-ABS separates its **public structural equation** (Public) from its **proprietary calibration parameters** (Foundry Core).
 
 The Deterministic Self-Coverage Cap $\text{Cap}_i(t)$ for entity $i$ at time $t$ is defined as follows. First, the **executable collateral** $B_i(t)$ is the haircut escrow balance actually available for settlement:
 
@@ -112,11 +112,11 @@ The following are design goals, not demonstrated capabilities:
 
 ---
 
-## 6. Repository Structure (Two-Tier Architecture)
+## 6. Repository Structure (Public / Foundry Core Architecture)
 
 This repository separates open protocol specifications from proprietary calibration engines:
 
-* **Tier 1 — Public Protocol Specification (This Repository / MIT License):**
+* **Public Protocol Specification (This Repository / MIT License):**
   * [`README.md`](./README.md) / [`README.ja.md`](./README.ja.md): Core philosophy, structural model, and boundaries.
   * [`docs/01_architecture.en.md`](./docs/01_architecture.en.md) / [`.ja.md`](./docs/01_architecture.ja.md): Four-layer architecture, 10 adversarial counter-patches, interdisciplinary control mechanisms, and sequence diagrams.
   * [`docs/02_schema_api.en.md`](./docs/02_schema_api.en.md) / [`.ja.md`](./docs/02_schema_api.ja.md): Standard JSON schemas, Threshold ZKP interfaces, and Reinsurance Actuarial Feeds.
@@ -124,16 +124,16 @@ This repository separates open protocol specifications from proprietary calibrat
   * [`schemas/dynamic-credit-pass-v1.0.json`](./schemas/dynamic-credit-pass-v1.0.json) / [`telemetry-ingest-v1.0.json`](./schemas/telemetry-ingest-v1.0.json): Machine-readable JSON Schema (Draft 2020-12) validation definitions.
   * [`ISSUES.en.md`](./ISSUES.en.md) / [`ISSUES.ja.md`](./ISSUES.ja.md): Open legal, actuarial, cryptographic, and control-engineering challenges (`Issue #01` – `#16`).
   * [`CONTRIBUTING.md`](./CONTRIBUTING.md) / [`CONTRIBUTING.ja.md`](./CONTRIBUTING.ja.md): Guidelines for external contributors, ABM simulations, and legal localization PRs.
-  * [`SECURITY.en.md`](./SECURITY.en.md) / [`SECURITY.ja.md`](./SECURITY.ja.md): Vulnerability disclosure policy, PGP public key, and Tier 2 institutional access procedures.
-* **Tier 2 — Foundry Core (Private / Institutional Access):**
+  * [`SECURITY.en.md`](./SECURITY.en.md) / [`SECURITY.ja.md`](./SECURITY.ja.md): Vulnerability disclosure policy, PGP public key, and Foundry Core institutional access procedures.
+* **Foundry Core (Private / Institutional Access):**
   * `[Foundry Core / Proprietary Calibration]`: PID control gains, circuit-breaker thresholds, percolation concentration curves, silence-penalty baselines, and master signing infrastructure.
 
 ---
 
 ## 7. Governance & Institutional Access
 
-* **For Engineers, Actuaries & Legal Researchers:** Review [`ISSUES.en.md`](./ISSUES.en.md) for open challenges in control-loop calibration, ZKP circuit optimization, and multi-jurisdictional contract localization. Please read [`CONTRIBUTING.md`](./CONTRIBUTING.md) before submitting Pull Requests on Tier 1 specifications.
-* **For Institutional & Reinsurance Inquiries:** Financial institutions, reinsurers, and enterprises seeking Tier 1 validator integration or `[Foundry Core / Proprietary Calibration]` access may initiate encrypted contact via [`SECURITY.en.md`](./SECURITY.en.md).
+* **For Engineers, Actuaries & Legal Researchers:** Review [`ISSUES.en.md`](./ISSUES.en.md) for open challenges in control-loop calibration, ZKP circuit optimization, and multi-jurisdictional contract localization. Please read [`CONTRIBUTING.md`](./CONTRIBUTING.md) before submitting Pull Requests on Public specifications.
+* **For Institutional & Reinsurance Inquiries:** Financial institutions, reinsurers, and enterprises seeking Public validator integration or `[Foundry Core / Proprietary Calibration]` access may initiate encrypted contact via [`SECURITY.en.md`](./SECURITY.en.md).
 
 ---
 

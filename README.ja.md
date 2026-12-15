@@ -69,7 +69,7 @@ S-ABSは以下の3つの基本原則に基づいて設計されている。
 
 ## 4. 構造数理モデル
 
-プロトコルの監査可能性を維持しつつ敵対的なハック（スコア偽装）を防ぐため、S-ABSは **公開される構造方程式**（Tier 1）と **秘匿管理されるキャリブレーション・パラメーター**（Tier 2）を分離する。
+プロトコルの監査可能性を維持しつつ敵対的なハック（スコア偽装）を防ぐため、S-ABSは **公開される構造方程式**（Public）と **秘匿管理されるキャリブレーション・パラメーター**（Foundry Core）を分離する。
 
 時点 $t$ におけるエンティティ $i$ の確定自前補償枠 $\text{Cap}_i(t)$ は、以下の構造式で定義される。まず、決済原資として実際に執行可能なヘアカット後エスクロー残高を**実行可能担保額** $B_i(t)$ とする：
 
@@ -127,7 +127,7 @@ $$
 
 本リポジトリは、公開プロトコル仕様と独自のキャリブレーション・エンジンを分離している：
 
-* **Tier 1 — 公開プロトコル仕様（本リポジトリ / MIT License）：**
+* **Public — 公開プロトコル仕様（本リポジトリ / MIT License）：**
   * [`README.md`](./README.md) / [`README.ja.md`](./README.ja.md)：基本思想、構造モデル、および境界条件。
   * [`docs/01_architecture.en.md`](./docs/01_architecture.en.md) / [`.ja.md`](./docs/01_architecture.ja.md)：4層アーキテクチャ、10の敵対的攻撃へのカウンターパッチ、学際的制御メカニズム、およびシーケンス図。
   * [`docs/02_schema_api.en.md`](./docs/02_schema_api.en.md) / [`.ja.md`](./docs/02_schema_api.ja.md)：標準JSONスキーマ、Threshold ZKP インターフェース、および Reinsurance Actuarial Feeds（再保険数理フィード）。
@@ -135,16 +135,16 @@ $$
   * [`schemas/dynamic-credit-pass-v1.0.json`](./schemas/dynamic-credit-pass-v1.0.json) / [`telemetry-ingest-v1.0.json`](./schemas/telemetry-ingest-v1.0.json)：機械可読 JSON Schema（Draft 2020-12）バリデーション定義ファイル。
   * [`ISSUES.en.md`](./ISSUES.en.md) / [`ISSUES.ja.md`](./ISSUES.ja.md)：未解決の法務、保険数理、暗号技術、および制御工学上の課題（`Issue #01` – `#16`）。
   * [`CONTRIBUTING.md`](./CONTRIBUTING.md) / [`CONTRIBUTING.ja.md`](./CONTRIBUTING.ja.md)：外部コントリビューター向けガイドライン（ABMシミュレーション・法務ローカライズPR規定）。
-  * [`SECURITY.en.md`](./SECURITY.en.md) / [`SECURITY.ja.md`](./SECURITY.ja.md)：脆弱性報告ポリシー、PGP公開鍵、および Tier 2 機関向けアクセス手続き。
-* **Tier 2 — Foundry Core（非公開 / 機関向けアクセス）：**
+  * [`SECURITY.en.md`](./SECURITY.en.md) / [`SECURITY.ja.md`](./SECURITY.ja.md)：脆弱性報告ポリシー、PGP公開鍵、および Foundry Core 機関向けアクセス手続き。
+* **Foundry Core（非公開 / 機関向けアクセス）：**
   * `[Foundry Core / Proprietary Calibration]`：PID制御ゲイン、サーキットブレーカー閾値、パーコレーション集中曲線、沈黙ペナルティ基準分布、およびマスター署名インフラ。
 
 ---
 
 ## 7. ガバナンスと機関向けアクセス
 
-* **エンジニア、アクチュアリー、法務研究者の方へ：** 制御ループのキャリブレーション、ZKP回路の最適化、および多国籍法域での契約ローカライズに関する未解決課題については [`ISSUES.ja.md`](./ISSUES.ja.md)（または [`ISSUES.en.md`](./ISSUES.en.md)）を参照されたい。Tier 1 仕様に対する Pull Request を提出する前に [`CONTRIBUTING.ja.md`](./CONTRIBUTING.ja.md) を確認すること。
-* **金融機関・再保険会社・企業のお問い合わせ：** Tier 1 検証ノードの統合、または `[Foundry Core / Proprietary Calibration]` へのアクセスを希望する金融機関、再保険会社、および企業は、[`SECURITY.ja.md`](./SECURITY.ja.md) に記載された窓口より暗号化通信にて連絡されたい。
+* **エンジニア、アクチュアリー、法務研究者の方へ：** 制御ループのキャリブレーション、ZKP回路の最適化、および多国籍法域での契約ローカライズに関する未解決課題については [`ISSUES.ja.md`](./ISSUES.ja.md)（または [`ISSUES.en.md`](./ISSUES.en.md)）を参照されたい。Public 仕様に対する Pull Request を提出する前に [`CONTRIBUTING.ja.md`](./CONTRIBUTING.ja.md) を確認すること。
+* **金融機関・再保険会社・企業のお問い合わせ：** Public 検証ノードの統合、または `[Foundry Core / Proprietary Calibration]` へのアクセスを希望する金融機関、再保険会社、および企業は、[`SECURITY.ja.md`](./SECURITY.ja.md) に記載された窓口より暗号化通信にて連絡されたい。
 
 ---
 
