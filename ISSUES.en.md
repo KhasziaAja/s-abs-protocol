@@ -2,7 +2,7 @@
 
 [*日本語版はこちら (ISSUES.ja.md)*](./ISSUES.ja.md)
 
-> **Document Status**: RFC Draft v1.0 (Public Tier 1 Specification)  
+> **Document Status**: RFC Draft v1.0 (Public Specification)  
 > **Scope**: Unresolved legal, quantitative, cryptographic, and ecosystem challenges open for community pull requests, actuarial backtesting, and multi-jurisdictional legal localization.
 
 ---
@@ -98,7 +98,7 @@
 
 ### `ISSUE-16` Cross-Protocol Dispute & Governance Interoperability
 * **Domain**: Distributed Governance & Standards
-* **Challenge**: Defining neutral upgrade paths for Tier 1 schemas and emergency oracle key rotation without introducing centralized kill-switches or single-nation regulatory capture.
+* **Challenge**: Defining neutral upgrade paths for Public schemas and emergency oracle key rotation without introducing centralized kill-switches or single-nation regulatory capture.
 * **Definition of Done (DoD)**: Multi-signature governance RFC and threshold key-ceremony specification.
 
 ---

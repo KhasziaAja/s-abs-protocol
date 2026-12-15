@@ -6,16 +6,16 @@ Thank you for your interest in contributing to the **S-ABS Protocol** (Dynamic C
 
 ---
 
-## 1. Scope of Contributions (Two-Tier Boundary)
+## 1. Scope of Contributions (Public / Foundry Core Boundary)
 
-Before submitting an Issue or Pull Request, please review our two-tier architecture boundary (`SECURITY.en.md`):
+Before submitting an Issue or Pull Request, please review our Public / Foundry Core architecture boundary (`SECURITY.en.md`):
 
-* **In Scope (Tier 1 — Public Specification):**
+* **In Scope (Public Specification):**
   * **Open Engineering Challenges:** Reference implementations, agent-based models (ABM), ZKP circuit optimizations, and SDK adapters addressing `ISSUES.en.md` (`ISSUE-01` through `ISSUE-16`).
   * **Multi-Jurisdictional Legal Localization:** Comparative legal analysis, bilateral liquidated damages contract templates, and international arbitration seat mappings (e.g., NY, SG, CH, JP, EU).
   * **Documentation & Schema Validation:** Clarifications, translations, and JSON Schema validation test suites (`schemas/*.json`).
-* **Out of Scope (Tier 2 — Proprietary Calibration):**
-  * Pull Requests attempting to hardcode specific production PID gain constants ($K_p, K_i, K_d$), percolation critical thresholds ($N_{\text{crit}}$), sector-specific silence-penalty baselines, or exit-queue jitter seeds into Tier 1 specifications will be declined to preserve systemic security against adversarial gaming.
+* **Out of Scope (Foundry Core — Proprietary Calibration):**
+  * Pull Requests attempting to hardcode specific production PID gain constants ($K_p, K_i, K_d$), percolation critical thresholds ($N_{\text{crit}}$), sector-specific silence-penalty baselines, or exit-queue jitter seeds into Public specifications will be declined to preserve systemic security against adversarial gaming.
 
 ---
 
@@ -24,7 +24,7 @@ Before submitting an Issue or Pull Request, please review our two-tier architect
 ### Track A: Quantitative Finance & Control Engineering (`ISSUE-05` to `ISSUE-08`)
 * **Format:** Reproducible simulation code (Python / Rust / Julia) accompanied by a concise Markdown report summarizing assumptions, stress scenarios (e.g., 2008 GFC, 2020 liquidity freeze), and stability metrics.
 * **Directory:** Place simulation proposals under `simulations/proposals/<issue-id>-<short-name>/`.
-* **Requirement:** All models must use parameterized placeholders for Tier 2 calibration constants so they can be independently evaluated by the Protocol Stewardship Council.
+* **Requirement:** All models must use parameterized placeholders for Foundry Core calibration constants so they can be independently evaluated by the Protocol Stewardship Council.
 
 ### Track B: Cryptography, ZKP Circuits & Oracles (`ISSUE-09` to `ISSUE-12`)
 * **Format:** Circuit implementations (Circom, Halo2, Noir) or formal verification proofs demonstrating soundness, zero-knowledge properties, and sub-second verification latency.
