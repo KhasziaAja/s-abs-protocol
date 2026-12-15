@@ -1,8 +1,11 @@
 # 標準JSONスキーマおよびAPIインターフェース仕様
 
+
+> **用語:** 公開層は Public / Foundry Core と呼ぶ。スキーマ項目 `tier`（例: `TIER_2_FULL_ESCROW`）は経済的なエスクロー／アクセス階層であり維持する。「Tier」はこのような経済的アクセス／ライセンス階層の専用語とする。
+
 [*English Version (02_schema_api.en.md)*](./02_schema_api.en.md)
 
-> **文書ステータス**: RFC ドラフト v1.0（Public Tier 1 仕様）
+> **文書ステータス**: RFC ドラフト v1.0（Public 仕様）
 >
 > **対象範囲**: `Dynamic Credit Pass` の標準JSON-LDペイロード、`Threshold ZKP` 証明インターフェース、`Cryptographic Provenance Oracle` 取り込みスキーマ、および `Reinsurance Actuarial Feeds`（再保険数理フィード）。
 
