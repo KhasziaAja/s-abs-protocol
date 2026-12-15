@@ -1,17 +1,17 @@
-# Security Policy & Tier 2 Institutional Access
+# Security Policy & Foundry Core Institutional Access
 
 *[日本語版はこちら (SECURITY.ja.md)](./SECURITY.ja.md)*
 
 ---
 
-## 1. Two-Tier Security Boundary (Public vs. Proprietary)
+## 1. Public / Foundry Core Security Boundary (Public vs. Proprietary)
 
 To protect the integrity of the **S-ABS Protocol** against adversarial reverse-engineering, liquidity-run manipulation, and oracle gaming, the codebase and specifications are strictly partitioned into two tiers:
 
-* **Tier 1 — Public Specification (This Repository / MIT License):**
+* **Public Specification (This Repository / MIT License):**
   * Open mathematical structures ($\text{Cap}_i(t)$), standard JSON-LD schemas, Threshold ZKP circuit interfaces, bilateral commercial contract templates, and open engineering challenges (`ISSUES.en.md`).
   * Public auditability ensures that counterparties and regulators can verify protocol logic without trusting a black box.
-* **Tier 2 — `[Foundry Core / Proprietary Calibration]` (Private / Restricted Access):**
+* **Foundry Core — `[Foundry Core / Proprietary Calibration]` (Private / Restricted Access):**
   * Dynamic PID control gain matrices ($K_p, K_i, K_d$) and systemic circuit-breaker trigger curves.
   * Percolation critical concentration thresholds ($N_{\text{crit}}$) and exponential concentration tax slopes.
   * Sector-specific failure reporting baselines (used to compute the *Silence Haircut*), demurrage decay rates ($\lambda$), and asymmetric exit-queue jitter distributions.
@@ -25,13 +25,13 @@ We welcome responsible security research covering our cryptographic circuits (Th
 
 * **Do Not File Public Issues:** Never disclose zero-day vulnerabilities, ZKP soundness bugs, or economic exploit vectors in public GitHub Issues or Pull Requests.
 * **Encrypted Channel:** Submit vulnerability reports, formal proofs-of-concept (PoCs), and suggested mitigations via PGP-encrypted email to the protocol security contact below, or via GitHub Private Vulnerability Reporting (Security Advisories).
-* **Scope Note:** Valid reports demonstrating theoretical exploits against Tier 1 interfaces are eligible for formal attribution in release notes.
+* **Scope Note:** Valid reports demonstrating theoretical exploits against Public interfaces are eligible for formal attribution in release notes.
 
 ---
 
 ## 3. Institutional & Reinsurance Access (Foundry Core)
 
-Access to `[Foundry Core / Proprietary Calibration]`, production Reinsurance Actuarial Feeds, and Tier 1 bonded validator integration is restricted to verified institutional entities:
+Access to `[Foundry Core / Proprietary Calibration]`, production Reinsurance Actuarial Feeds, and Public bonded validator integration is restricted to verified institutional entities:
 
 * **Eligible Institutions:**
   * Licensed reinsurers, reinsurance syndicates, and actuarial modeling teams.

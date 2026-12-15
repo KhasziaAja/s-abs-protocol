@@ -1,8 +1,11 @@
 # Standard JSON Schemas & API Specifications
 
+
+> **Terminology:** The disclosure layer is Public / Foundry Core. The schema field `tier` (e.g. `TIER_2_FULL_ESCROW`) is an economic escrow/access tier and is kept unchanged; "Tier" is reserved for such economic access / license tiers.
+
 [*日本語版はこちら (02_schema_api.ja.md)*](./02_schema_api.ja.md)
 
-> **Document Status**: RFC Draft v1.0 (Public Tier 1 Specification)  
+> **Document Status**: RFC Draft v1.0 (Public Specification)  
 > **Scope**: Standard JSON-LD payloads for `Dynamic Credit Pass`, `Threshold ZKP` attestation interfaces, `Cryptographic Provenance Oracle` ingestion schemas, and `Reinsurance Actuarial Feeds`.
 
 ---

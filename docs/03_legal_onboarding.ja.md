@@ -2,7 +2,7 @@
 
 [*English Version (03_legal_onboarding.en.md)*](./03_legal_onboarding.en.md)
 
-> **文書ステータス**: RFC ドラフト v1.0（Public Tier 1 仕様）
+> **文書ステータス**: RFC ドラフト v1.0（Public 仕様）
 >
 > **対象範囲**: 法務構造（*Lex Mercatoria* / 国際商慣習法）、2社間事前損害賠償予定約定タームシート、国際商事仲裁ルーティング、およびコールドスタート摩擦を解消するための二段階オンボーディング導線。
 

@@ -2,7 +2,7 @@
 
 [*日本語版はこちら (03_legal_onboarding.ja.md)*](./03_legal_onboarding.ja.md)
 
-> **Document Status**: RFC Draft v1.0 (Public Tier 1 Specification)  
+> **Document Status**: RFC Draft v1.0 (Public Specification)  
 > **Scope**: Legal structuring (*Lex Mercatoria*), Bilateral Liquidated Damages Term Sheet, International Commercial Arbitration routing, and the two-phase enterprise onboarding funnel designed to resolve cold-start friction.
 
 ---
