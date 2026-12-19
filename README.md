@@ -1,6 +1,6 @@
 # S-ABS Protocol
 
-**A Decentralized Dynamic Credit Buffer Attestation and Actuarial Risk Protocol**
+**A Decentralized Dynamic Credit Buffer Attestation Protocol** [Hypothesis: actuarial risk modeling is a research direction; no loss-distribution model is provided yet]
 
 *[日本語版はこちら (README.ja.md)](./README.ja.md)*
 

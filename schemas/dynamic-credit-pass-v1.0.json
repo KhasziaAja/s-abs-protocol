@@ -89,7 +89,8 @@
             "BB",
             "B",
             "CCC"
-          ]
+          ],
+          "description": "Internal protocol label only; not a regulated credit rating and not comparable to agency ratings. The mapping from Cap/telemetry to rank is undefined in the public layer, and whether issuing such labels implicates credit-rating regulation is an unverified legal question (ISSUE-01)."
         },
         "consecutive_clean_days": {
           "type": "integer",
