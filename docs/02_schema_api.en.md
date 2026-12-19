@@ -159,7 +159,7 @@ Intended to bind a verified buffer slice to a specific **Bilateral Liquidated Da
 ```
 
 ### 4.3 `GET /v1/actuarial/reinsurance-feed/{entity_did}` (Reinsurance Actuarial Feed)
-Intended to provide standardized risk metrics to authorized **Reinsurance Actuarial Engines** for pricing excess-of-loss (XoL) tail coverage above the entity's self-absorbed $\text{Cap}$ `[Hypothesis]` `[Needs empirical validation]`. The example `actuarial_loss_probability_modifier` value is illustrative; no loss-distribution model, calibration method, or definition domain is provided yet (see `ISSUE-15`). Disclosed metrics such as failure-logging percentile also limit privacy.
+Intended to provide standardized risk metrics to authorized **Reinsurance Actuarial Engines** for pricing excess-of-loss (XoL) tail coverage above the entity's self-absorbed $\text{Cap}$ `[Hypothesis]` `[Needs empirical validation]`. The example `actuarial_loss_probability_modifier` value is illustrative, uncalibrated, and without derivation basis; no loss-distribution model, calibration method, or definition domain is provided yet (see `ISSUE-15`). Disclosed metrics such as failure-logging percentile also limit privacy.
 
 **Response Payload:**
 ```json

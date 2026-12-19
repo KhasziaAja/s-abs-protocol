@@ -80,7 +80,7 @@ Requiring enterprises to immediately lock multi-jurisdictional RWAs for 72+ hour
   ├─ Onboarding: Multi-Jurisdictional RWA / Treasury Allocation + Dynamic Lien
   ├─ Capital Lock: Minimum 72-Hour Programmable Lock (100% Yield Pass-Through)
   ├─ Output: Threshold ZKP ("YES/NO" Cap Proof) + Reinsurance Actuarial Feed
-  └─ Value Prop: Eliminates bank L/C fees (1.5%–3.0%) & unlocks XoL reinsurance discounts
+  └─ Value Prop [Hypothesis]: May reduce bank L/C fees (cited 1.5%–3.0%, source/applicability unverified) if counterparties accept it in lieu of an L/C; XoL reinsurance discounts are not established
 ```
 
 ### 3.1 Phase 1: Zero-Lock Telemetry Attestation (`TIER_1_TELEMETRY`)
