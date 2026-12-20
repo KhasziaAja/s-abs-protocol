@@ -10,6 +10,10 @@
 >
 > **Status**: This is a specification draft. In particular, the legal positioning (bilateral liquidated damages + SaaS, therefore not insurance), deterministic settlement, privacy, and actuarial claims below are **unverified hypotheses** unless tagged `[Defined]`, and must be read together with [`ISSUES.en.md`](./ISSUES.en.md) (`ISSUE-01`–`ISSUE-16`). Nothing here is a legal opinion, a credit rating, or a guarantee of payment.
 
+> **Core hypothesis [Hypothesis]:** Rather than paying premiums to externalize uncertainty, proving one's own buffer (escrow) and converting it into credit is cheaper and stronger, including under correlated shocks — this is the core hypothesis behind the tagline above.
+>
+> **Falsified if:** the arrangement is classified as "insurance" under regulation and cannot stand without a license, or counterparties do not trust the attestation and do not convert it into credit lines.
+
 ---
 
 ## 1. Overview & Problem Statement
