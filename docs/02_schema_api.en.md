@@ -60,6 +60,25 @@ The `Dynamic Credit Pass` is the machine-verifiable credential issued to an enti
     "arbitration_seat": "SIAC_SINGAPORE",
     "ny_convention_enforceable": true
   },
+  "calibration_binding": {
+    "parameter_set_id": "ps-example-0001",
+    "parameter_commitment": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "circuit_id": "example-circuit-v1",
+    "circuit_hash": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "verification_key_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+    "proof_system": "example-proof-system-v1",
+    "schema_version": "1.1",
+    "issuer_key_id": "example-issuer-key-1",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_until": "2027-02-01T00:00:00Z",
+    "revocation_ref": "registry-example:v1:position-0001"
+  },
+  "asset_valuation_epoch": "2026-11-22T00:00:00Z",
+  "aggregate_commitment_binding": {
+    "committed_total_commitment": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+    "invariant": "sum(committed) <= Cap",
+    "invariant_proof_ref": "example-invariant-proof-0001"
+  },
   "cryptographic_proof": {
     "zkp_circuit_id": "sabs-cap-threshold-v1",
     "zkp_proof_hex": "0x19a8f0c3e7b2...94d1",
@@ -81,6 +100,13 @@ The `Dynamic Credit Pass` is the machine-verifiable credential issued to an enti
 * `multi_jurisdictional_dispersion`: Boolean flag asserting collateral is distributed across jurisdictions, intended to reduce (not neutralize) single-state freeze risk; correlation of freeze/liquidity shocks across jurisdictions is unvalidated.
 * `silence_penalty_status`: Indicates whether the entity's operational failure reporting frequency aligns with sector statistical baselines (`CLEAR`, `WARNING`, `HAIRCUT_APPLIED`).
 * `validator_quorum_signatures`: Cryptographic signatures from bonded validator nodes whose staked collateral is intended to be subject to slashing (stated as 100%) upon audit failure; adjudication of audit failure, minimum stake, Sybil resistance, and slashing enforceability are unresolved (see `ISSUE-12`).
+
+### Calibration Binding & Public Invariants (batch 4 (A)) [Defined format] [Not implemented registry]
+
+The Cap judgment depends on non-public calibration (haircuts, $\alpha$, $\mathcal{F}(\text{Logs})$, $\mathcal{H}(\text{Geo},\text{Conc})$, demurrage parameters). Every `Dynamic Credit Pass` MUST therefore carry: (1) a `calibration_binding` envelope (canonical policy in the profile repository; salted commitment — bare hashes of low-entropy values are prohibited — with `parameter_commitment`/`circuit_hash`/`verification_key_hash` as public inputs of the threshold proof); (2) `asset_valuation_epoch`, the valuation time the Cap refers to; and (3) `aggregate_commitment_binding`, a commitment to the aggregate of concurrent commitments together with a proof reference for the public invariant $\sum \text{committed} \le \text{Cap}$. The invariant itself is public and a proof target even where the calibration values are not: [Publicly reproducible] as a statement, [Bound but non-public] as to which parameter set produced the Cap, and [Unverified] as to haircut/parameter adequacy and loss probability.
+
+- **Haircut table (undecided).** Whether the haircut table is published is not decided here. The two options and their consequences: publish it (counterparties can verify Cap adequacy themselves), or keep it non-public under the binding envelope (counterparties can verify identity/consistency/validity only, and **cannot verify Cap adequacy** — any presentation of the pass MUST say so rather than implying a verifiable guarantee).
+- **Normative values.** Challenge periods and validator quorum/stake rules determine counterparty rights and are normative values under the canonical policy: the default is publication with versioning. This section classifies only; it does not set or publish any such value. Passes without the envelope: calibration identity [Unverified].
 
 ---
 

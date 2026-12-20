@@ -57,6 +57,25 @@
     "arbitration_seat": "SIAC_SINGAPORE",
     "ny_convention_enforceable": true
   },
+  "calibration_binding": {
+    "parameter_set_id": "ps-example-0001",
+    "parameter_commitment": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "circuit_id": "example-circuit-v1",
+    "circuit_hash": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "verification_key_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+    "proof_system": "example-proof-system-v1",
+    "schema_version": "1.1",
+    "issuer_key_id": "example-issuer-key-1",
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_until": "2027-02-01T00:00:00Z",
+    "revocation_ref": "registry-example:v1:position-0001"
+  },
+  "asset_valuation_epoch": "2026-11-22T00:00:00Z",
+  "aggregate_commitment_binding": {
+    "committed_total_commitment": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+    "invariant": "sum(committed) <= Cap",
+    "invariant_proof_ref": "example-invariant-proof-0001"
+  },
   "cryptographic_proof": {
     "zkp_circuit_id": "sabs-cap-threshold-v1",
     "zkp_proof_hex": "0x19a8f0c3e7b2...94d1",
@@ -79,6 +98,14 @@
 * `multi_jurisdictional_dispersion`: 単一国家による凍結リスクを低減する狙いで（無力化ではない）、担保が複数法域に分散配置されていると主張するブール値フラグ。法域間の凍結・流動性ショックの相関は未検証である。
 * `silence_penalty_status`: エンティティの運用失敗報告頻度が業種別統計ベースラインと整合しているかを示すステータス（`CLEAR`、`WARNING`、`HAIRCUT_APPLIED`）。
 * `validator_quorum_signatures`: 監査失敗時に預託保証金が没収（スラッシング、目標設計では100%）される想定の検証ノード群による暗号学的署名。監査失敗の判定主体、最低ステーク額、Sybil耐性、スラッシングの執行可能性は未解決である（`ISSUE-12`）。
+
+
+### キャリブレーション束縛と公開不変条件（第4弾(A)）[Defined format] [Not implemented registry]
+
+Cap判定は非公開キャリブレーション（ヘアカット、$\alpha$、$\mathcal{F}(\text{Logs})$、$\mathcal{H}(\text{Geo},\text{Conc})$、デマレッジ・パラメータ）に依存する。したがって全ての `Dynamic Credit Pass` は次を必須とする: (1) `calibration_binding` エンベロープ（正準ポリシーはプロフィール・リポジトリ。ソルト付きコミットメント、低エントロピー値の素ハッシュ禁止。`parameter_commitment`/`circuit_hash`/`verification_key_hash` は閾値証明の公開入力とする）、(2) Capが参照する評価時点 `asset_valuation_epoch`、(3) 同時コミットメント総額へのコミットメントと公開不変条件 $\sum \text{committed} \le \text{Cap}$ の証明参照 `aggregate_commitment_binding`。不変条件自体は校正値が非公開でも公開し証明対象とする: 命題としては [Publicly reproducible]、どのパラメータ集合がCapを生んだかは [Bound but non-public]、ヘアカット／パラメータ妥当性と損失確率は [Unverified]。
+
+- **ヘアカット表（未決）。** 公開可否はここでは決定しない。二択と帰結: 公開する（相手方がCap妥当性を自ら検証できる）か、束縛エンベロープの下で非公開とする（相手方は同一性・一貫性・有効期間のみ検証でき、**Cap妥当性は検証できない**。パスの提示では検証可能な保証であるかのように示さず、その旨を明記しなければならない）。
+- **規範値。** 異議申立期間やバリデータ定足数・ステーク規則は相手方の権利に効く規範値であり、原則は版管理付き公開である。本節は分類のみで、値の設定・公開はしない。エンベロープのないパスはキャリブレーション同一性 [Unverified]。
 
 ## 3. 取り込みスキーマ：来歴オラクルおよび失敗テレメトリ
 
