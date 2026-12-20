@@ -101,3 +101,15 @@ Requiring enterprises to immediately lock multi-jurisdictional RWAs for 72+ hour
 2. **Objective Breach Trigger:** When a breach is attested by the bonded validator quorum, funds would transfer to the counterparty's settlement address. If a formal arbitration notice is filed within the challenge window, disputed funds would enter a neutral `Dispute Hold` state pending arbitral award. **Race condition:** if no notice is filed within the window — whose duration is not yet a public parameter — transfer may complete before any award, and post-transfer clawback mechanics are not specified; the New York Convention does not itself supply them (see `ISSUE-03`). Whether the challenge-window duration becomes a public parameter is an open design decision (unchanged here).
 
 *(Note: Specific exit-queue jitter distributions, dispute challenge window durations, and validator slashing bond ratios are isolated within `[Foundry Core / Proprietary Calibration]`.)*
+
+## Grounding & Verification Requirements (batch 4 B-2)
+
+Status note (2026-12-20): the claims below remain [Hypothesis] / [Unverified]. This section does not ground them; it specifies exactly what evidence would be required before any of them may be stated as established, and cites only official sources verified on 2026-12-20. No legal conclusion is asserted.
+
+### B2-3. "Not insurance" positioning and credit_rank
+- Grounding required, per jurisdiction of operation, at the level of statutory elements — not by self-labeling: insurance/guarantee/surety substance tests, deposit-taking, escrow services, securities, payment services, and credit-rating regulation. The parties' contractual acknowledgment that the arrangement "is not insurance" does not bind regulators or courts.
+- `credit_rank` values such as "AAA" resemble regulated credit-rating scales. Until the credit-rating analysis above exists, the display must either be removed or renamed to a form that cannot be mistaken for a regulated rating; the schema description added in batch 4 B-1 (internal label, not a regulated rating) is a disclosure, not a grounding.
+
+### B2-5. Automated execution vs. arbitration; New York Convention; ZKP receipt evidence
+- Official source verified: UNCITRAL, Convention on the Recognition and Enforcement of Foreign Arbitral Awards (New York, 1958) https://uncitral.un.org/en/texts/arbitration/conventions/foreign_arbitral_awards (checked 2026-12-20). The Convention addresses recognition/enforcement of awards; it does not supply interim freezing, automated transfer, or post-transfer clawback.
+- Grounding required: (1) the challenge-window duration as a public normative parameter (rights-affecting values are public by the batch 4 (A) boundary policy), so the race condition in this chapter is bounded by a stated number; (2) a specified clawback path after transfer (who can compel return, under what instrument, in which forum); (3) the extent to which party agreement can bind a tribunal's evidence evaluation of ZKP receipts, per seat; (4) harmonization of seat/institution between this chapter's choice format and schema examples.
