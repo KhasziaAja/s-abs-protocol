@@ -147,3 +147,13 @@ sequenceDiagram
         Arbitration-->>Escrow: Issue Binding Arbitral Award / Clawback Order
     end
 ```
+
+## Grounding & Verification Requirements (batch 4 B-2)
+
+Status note (2026-12-20): the claims below remain [Hypothesis] / [Unverified]. This section does not ground them; it specifies exactly what evidence would be required before any of them may be stated as established, and cites only official sources verified on 2026-12-20. No legal conclusion is asserted.
+
+### B2-4. Layer 4 backstop reserve vs. "bears no risk"
+- The two claims cannot both stand undefined. Grounding is a definition, to be fixed before operation: permitted uses of the reserve, payout conditions and triggers, funding source and ownership of accumulated surplus, and the decision-maker for payouts. If the reserve pays counterparty losses, the arrangement bears risk and the non-insurer positioning (B2-3) must be re-examined on that basis; if it never pays losses, its function must be renamed to what it actually does (e.g. operational liquidity) and the "backstop" wording removed.
+
+### B2-11. Failure-log disclosure expanding Cap
+- Grounding required: (1) adverse-selection controls with stated detection baselines and severity weighting (trivial-log flooding, stale logs, selective disclosure); (2) legal-exposure handling for disclosers — disclosed failure logs may function as admissions in litigation and may leak trade secrets; the specification must state redaction standards, use restrictions binding recipients, and that disclosure is voluntary with informed consent about these risks; (3) empirical evidence that disclosure predicts lower loss, without which the Cap multiplier F(Logs) remains [Unverified].
